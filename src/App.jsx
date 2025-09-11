@@ -5,6 +5,8 @@ function App(){
 
   const[task, setTask] = useState("")
   const[list, setList] = useState([])
+  const[completed, setCompleted] = useState([])
+  const[item, setItem] = useState()
 
   let d = new Date().getDate() + "/" + (new Date().getMonth()+1) + "/" + new Date().getFullYear()
 
@@ -20,6 +22,12 @@ function App(){
   }
 
   function deleteTask(ind){
+    let updated = list.filter((item, index)=> index!=ind)
+    setList(updated)
+  }
+
+  function completeTask(ind){
+    setCompleted([...completed, list[ind]])
     let updated = list.filter((item, index)=> index!=ind)
     setList(updated)
   }
@@ -41,12 +49,31 @@ function App(){
 
           <button id='task-btn' onClick={addTask}>Add Task</button>
 
-          {list.map((item, index)=>
-          <div className='task-list' key={index}>
-            <p>{item}</p>
-            <img src="delete.png" alt="" onClick={()=> deleteTask(index)}/>
+          <div id='parent'>
+              {list.length!=0 && <div id='child1'>
+                  <h1>Ongoing Tasks:-</h1>
+                  {list.map((item, index)=>
+                  <div className='task-list' key={index}>
+                    <p>{item}</p>
+
+                    <div id='btns'>
+                      <img src="completeTick.png" alt="" onClick={()=> completeTask(index)}/>
+                      <img src="delete.png" alt="" onClick={()=> deleteTask(index)}/>
+                    </div>
+                  </div>
+                  )}
+              </div>}
+
+              {completed.length!=0 && <div id='child2'>
+                <h1>Completed Tasks:-</h1>
+
+                {completed.map((item, index)=>
+                <div className='task-list' key={index}>
+                  <p className='completed-para'>{item}</p>
+                </div>
+                )}
+              </div>}
           </div>
-          )}
       </div>
     </>
   )

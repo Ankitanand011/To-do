@@ -49,3 +49,21 @@ img{
   width: 32px;
   cursor: pointer;
 }
+
+#btns{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 25px;
+}
+
+#parent{
+  display: flex;
+  justify-content: center;
+  column-gap: 50px;
+  flex-wrap: wrap;
+}
+
+.completed-para{
+  text-decoration: line-through;
+}
