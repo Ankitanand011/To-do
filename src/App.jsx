@@ -6,9 +6,14 @@ function App(){
   const[task, setTask] = useState("")
   const[list, setList] = useState([])
   const[completed, setCompleted] = useState([])
-  const[item, setItem] = useState()
+  const[time, setTime] = useState(new Date().getHours() + ":" + new Date().getMinutes() + ":" + new Date().getSeconds())
 
   let d = new Date().getDate() + "/" + (new Date().getMonth()+1) + "/" + new Date().getFullYear()
+
+  setInterval(()=>{
+    setTime(new Date().getHours() + ":" + new Date().getMinutes() + ":" + new Date().getSeconds())
+  }, 990)
+
 
   function addTask(){
     if(task.trim()!='' && task.trim().length>=4){
@@ -35,7 +40,7 @@ function App(){
 
   return(
     <>
-      <p id='date'>Date: {d}</p>
+      <p id='date'>Date:- {d}, Time:- {time}</p>
       <hr />
 
       <div id='main'>
